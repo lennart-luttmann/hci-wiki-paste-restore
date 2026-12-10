@@ -4,11 +4,6 @@ This is a small extension for Firefox, Chrome and their derivatives.
 
 This extension enables clipboard pasting on the HCI wiki pages of the Leibniz University Hannover.
 
-## Prerequisites
-
-- NPM
-- Firefox or Chrome
-
 ## Setup
 
 ### Firefox
