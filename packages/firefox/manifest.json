@@ -1,0 +1,24 @@
+{
+    "manifest_version": 3,
+    "name": "HCI Wiki Paste Restore for Firefox",
+    "version": "0.0.0",
+    "description": "Removes the FG HCI wiki's anti-paste guard and restores pasting into the editor.",
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "hci-wiki-paste-restore@luttmann.dev",
+            "strict_min_version": "115.0"
+        }
+    },
+    "permissions": ["webRequest", "webRequestBlocking"],
+    "host_permissions": ["https://wiki.hci.uni-hannover.de/*"],
+    "background": {
+        "scripts": ["background.js"]
+    },
+    "content_scripts": [
+        {
+            "matches": ["https://wiki.hci.uni-hannover.de/doku.php*"],
+            "run_at": "document_start",
+            "js": ["paste-fix.js"]
+        }
+    ]
+}

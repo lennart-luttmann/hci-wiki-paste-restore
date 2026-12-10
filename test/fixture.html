@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>HCI Wiki Paste Restore fixture</title>
+        <style>
+            body {
+                font:
+                    16px/1.5 system-ui,
+                    sans-serif;
+                margin: 2rem auto;
+                max-width: 60rem;
+                padding: 0 1rem;
+            }
+            textarea {
+                width: 100%;
+                box-sizing: border-box;
+                font:
+                    14px/1.4 ui-monospace,
+                    monospace;
+            }
+            .ok {
+                color: #0a7d28;
+            }
+            .bad {
+                color: #b00020;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>HCI Wiki Paste Restore fixture</h1>
+        <p>
+            Reproduces the wiki edit page: a <code>#wiki__text</code> textarea
+            plus the guard injected into <code>lib/exe/js.php</code>. Without
+            the extension, pasting into the textarea does nothing; the input
+            below still works.
+        </p>
+
+        <p id="status" class="bad">paste events on #wiki__text: 0</p>
+
+        <form onsubmit="return false;">
+            <label for="wiki__text">Editor (blocked by the guard)</label>
+            <textarea id="wiki__text" cols="80" rows="8"></textarea>
+
+            <p>
+                <label for="other">Ordinary input (never blocked)</label><br />
+                <input id="other" type="text" size="60" />
+            </p>
+        </form>
+
+        <script>
+            // Same shape as the guard found in the wiki's js.php bundle.
+            (function () {
+                const blockedNamespace = "teaching:w26:gmci";
+                const allowedUsers = ["piabrandt", "dennisjaa"];
+                const namespace = "teaching:w26:gmci:group31";
+                const user = ""; // JSINFO.pasteUser is never emitted by the server
+                if (
+                    namespace !== blockedNamespace &&
+                    !namespace.startsWith(blockedNamespace + ":")
+                )
+                    return;
+                if (allowedUsers.includes(user)) return;
+                document.addEventListener(
+                    "paste",
+                    function (event) {
+                        if (event.target.matches("#wiki__text"))
+                            event.preventDefault();
+                    },
+                    true,
+                );
+                document.addEventListener(
+                    "beforeinput",
+                    function (event) {
+                        if (
+                            event.target.matches("#wiki__text") &&
+                            [
+                                "insertFromPaste",
+                                "insertFromPasteAsQuotation",
+                            ].includes(event.inputType)
+                        ) {
+                            event.preventDefault();
+                        }
+                    },
+                    true,
+                );
+            })();
+
+            // Count paste attempts that reached the textarea, for manual testing.
+            let seen = 0;
+            document.addEventListener(
+                "paste",
+                (event) => {
+                    if (!event.target.matches("#wiki__text")) return;
+                    seen += 1;
+                    const status = document.getElementById("status");
+                    status.textContent = "paste events on #wiki__text: " + seen;
+                    status.className = "ok";
+                },
+                true,
+            );
+        </script>
+    </body>
+</html>

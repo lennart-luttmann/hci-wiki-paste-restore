@@ -1,0 +1,13 @@
+{
+    "manifest_version": 3,
+    "name": "HCI Wiki Paste Restore for Chromium",
+    "version": "0.0.0",
+    "description": "Restores pasting into the FG HCI wiki editor, which blocks paste from JavaScript.",
+    "content_scripts": [
+        {
+            "matches": ["https://wiki.hci.uni-hannover.de/doku.php*"],
+            "run_at": "document_start",
+            "js": ["paste-fix.js"]
+        }
+    ]
+}
