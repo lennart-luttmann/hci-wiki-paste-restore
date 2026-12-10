@@ -12,15 +12,21 @@ jobs:
     name: Build extension zips and attach them to the release
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
-          cache: npm
+          node-version: 22
 
+      # No `cache: npm`: the workspace has no third-party dependencies, and the
+      # cache step hard-fails when no lock file is committed.
       - name: Install
-        run: npm ci
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
 
       - name: Build
         run: npm run build

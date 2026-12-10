@@ -1,4 +1,3 @@
 node_modules/
 packages/*/dist/
 source/
-package-lock.json

@@ -7,8 +7,13 @@ limits live in [AGENTS.md](AGENTS.md); user-facing documentation is in
 
 ## Requirements
 
-- Node.js 18 or newer (CI uses 20)
+- Node.js 18 or newer (CI uses 22)
 - npm — the repo is an npm workspace with **no third-party dependencies**
+
+`package-lock.json` is committed. Keep it that way: the workflow prefers
+`npm ci` when the lock file is present and falls back to `npm install`
+otherwise, so a missing lock file degrades quietly instead of failing the
+release.
 
 ## Layout
 
@@ -58,8 +63,10 @@ real-paste procedure described under *Verification* in AGENTS.md.
 
 `.github/workflows/release.yml` runs whenever a release is **published**:
 
-1. `actions/checkout` and `actions/setup-node` (Node 20, npm cache).
-2. `npm ci` and `npm run build`.
+1. `actions/checkout` and `actions/setup-node` (Node 22, no npm cache — there
+   is nothing to cache).
+2. `npm ci` when a lock file is committed, `npm install` otherwise, then
+   `npm run build`.
 3. Compares the release tag with the root `package.json` version and emits a
    warning if they differ — a mistyped tag must not block a release, but the
    manifests are stamped from `package.json`, so the warning tells you the
