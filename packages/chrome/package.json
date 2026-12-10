@@ -1,9 +1,9 @@
 {
-    "name": "@hci-wiki-paste-restore/chrome",
-    "version": "0.1.0",
-    "private": true,
-    "description": "Chromium build: restores pasting into the wiki editor via a document_start content script.",
-    "scripts": {
-        "build": "node ../../scripts/build.mjs chrome"
-    }
+  "name": "@hci-wiki-paste-restore/chrome",
+  "version": "26.0.0",
+  "private": true,
+  "description": "Chromium build: restores pasting into the wiki editor via a document_start content script.",
+  "scripts": {
+    "build": "node ../../scripts/build.mjs chrome"
+  }
 }

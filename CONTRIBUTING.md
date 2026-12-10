@@ -61,35 +61,61 @@ real-paste procedure described under *Verification* in AGENTS.md.
 
 ## Release automation
 
-`.github/workflows/release.yml` runs whenever a release is **published**:
+`.github/workflows/release.yml` builds both extensions and attaches the zips to
+a GitHub release. It has two triggers:
 
-1. `actions/checkout` and `actions/setup-node` (Node 22, no npm cache — there
-   is nothing to cache).
-2. `npm ci` when a lock file is committed, `npm install` otherwise, then
+- `release: published` — automatic, for normal releases.
+- `workflow_dispatch` — manual, run from the default branch, with an optional
+  `tag` input (empty = latest release).
+
+Steps:
+
+1. Resolve the release tag (event, input, or `gh release view`).
+2. `actions/checkout` of that tag and `actions/setup-node` (Node 22, no npm
+   cache — there is nothing to cache).
+3. `npm ci` when a lock file is committed, `npm install` otherwise, then
    `npm run build`.
-3. Compares the release tag with the root `package.json` version and emits a
-   warning if they differ — a mistyped tag must not block a release, but the
-   manifests are stamped from `package.json`, so the warning tells you the
-   artifacts are labelled with the package version.
-4. Zips each `packages/*/dist` from inside the directory, so `manifest.json`
+4. Compare the tag with the root `package.json` version and warn if they differ
+   — a mistyped tag must not block a release, but the manifests are stamped
+   from `package.json`.
+5. Zip each `packages/*/dist` from inside the directory, so `manifest.json`
    ends up at the zip root (required by `about:debugging` and `web-ext sign`).
-5. Uploads both archives to the release with
-   `gh release upload --clobber`, which makes re-runs idempotent.
+6. Upload both archives with `gh release upload --clobber`, which makes re-runs
+   idempotent.
 
 Artifacts:
 
 ```
-hci-wiki-paste-restore-firefox-<tag>.zip
-hci-wiki-paste-restore-chrome-<tag>.zip
+hci-wiki-paste-restore-firefox.zip
+hci-wiki-paste-restore-chrome.zip
 ```
 
-To ship a release:
+The names deliberately carry no version: the README links to
+`.../releases/latest/download/<name>`, which only resolves when the asset name
+is identical in every release. `--clobber` replaces the previous uploads, so
+re-running a release does not accumulate duplicates.
+
+### Which copy of the workflow runs
+
+For `release` events GitHub reads the workflow file **from the tagged commit**,
+and re-running a run replays that same commit and ref. So:
+
+- A release whose tag predates a workflow change keeps running the old workflow
+  — re-running cannot fix it.
+- To apply a workflow change to an existing release, dispatch the workflow
+  manually from the default branch (Actions → *release* → *Run workflow*, leave
+  the tag empty for the latest release). That run uses the current workflow
+  file and still uploads to the existing release.
+- New tags must be cut from a commit that already contains the workflow you
+  want.
+
+### Shipping a release
 
 1. Bump `version` in `package.json` (the tag should match, with or without a
    leading `v`).
 2. Merge, then publish a GitHub release with that tag.
-3. The workflow attaches both zips; if it fails, fix the cause and re-run it —
-   `--clobber` replaces the previous uploads.
+3. The workflow attaches both zips. If it fails, fix the cause and either
+   re-run it or dispatch it manually; `--clobber` replaces previous uploads.
 
 The Firefox archive is **unsigned**. Temporary installs work as-is; a permanent
 install needs signing (`web-ext sign --api-key … --api-secret …` or an AMO

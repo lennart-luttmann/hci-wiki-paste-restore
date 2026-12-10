@@ -1,9 +1,9 @@
 {
-    "name": "@hci-wiki-paste-restore/firefox",
-    "version": "0.1.0",
-    "private": true,
-    "description": "Firefox build: strips the anti-paste guard from the wiki's JS bundle and restores pasting.",
-    "scripts": {
-        "build": "node ../../scripts/build.mjs firefox"
-    }
+  "name": "@hci-wiki-paste-restore/firefox",
+  "version": "26.0.0",
+  "private": true,
+  "description": "Firefox build: strips the anti-paste guard from the wiki's JS bundle and restores pasting.",
+  "scripts": {
+    "build": "node ../../scripts/build.mjs firefox"
+  }
 }

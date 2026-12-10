@@ -1,19 +1,19 @@
 {
-    "name": "hci-wiki-paste-restore",
-    "version": "0.1.0",
-    "private": true,
-    "type": "module",
-    "description": "Client-side fixes that restore pasting into the FG HCI wiki editor.",
-    "workspaces": [
-        "packages/*"
-    ],
-    "scripts": {
-        "build": "node scripts/build.mjs",
-        "build:firefox": "node scripts/build.mjs firefox",
-        "build:chrome": "node scripts/build.mjs chrome",
-        "clean": "node scripts/build.mjs --clean"
-    },
-    "engines": {
-        "node": ">=18"
-    }
+  "name": "hci-wiki-paste-restore",
+  "version": "26.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Client-side fixes that restore pasting into the FG HCI wiki editor.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:firefox": "node scripts/build.mjs firefox",
+    "build:chrome": "node scripts/build.mjs chrome",
+    "clean": "node scripts/build.mjs --clean"
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }

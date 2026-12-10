@@ -13,28 +13,12 @@ This extension enables clipboard pasting on the HCI wiki pages of the Leibniz Un
 
 ### Firefox
 
-Download the bundled extension from the latest release
+Download [the latest Firefox build](https://github.com/lennart-luttmann/hci-wiki-paste-restore/releases/latest/download/hci-wiki-paste-restore-firefox.zip) and unzip it.
 
-_OR_
-
-build the extension from source:
-
-```bash
-npm run build
-```
-
-Open your browser and go to `about:debugging`. Look for the option `Load temporary Add-on...`. In the file selection dialog, select the manifest at `packages/firefox/dist/manifest.json`.
+Open your browser and go to `about:debugging`. Look for the option `Load temporary Add-on...`. In the file selection dialog, select `manifest.json` in the unzipped directory.
 
 ### Chrome
 
-Donwload the bundled extension from the latest release
+Donwload [the latest Chrome build](https://github.com/lennart-luttmann/hci-wiki-paste-restore/releases/latest/download/hci-wiki-paste-restore-chrome.zip) and unzip it.
 
-_OR_
-
-build the extension from source:
-
-```bash
-npm run build
-```
-
-Open your browser and go to `chrome://extensions`. Look for the option `Load unpacked`. In the file selection dialog, select the directory at `packages/chrome/dist`.
+Open your browser and go to `chrome://extensions`. Look for the option `Load unpacked`. In the file selection dialog, select the unzipped directory.
